@@ -1,344 +1,586 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Shop AAA</title>
-    <style>
-        :root {
-            --bg-dark: #0F141E;
-            --bg-card: #1A212C;
-            --bg-card-hover: #2A3342;
-            --accent: #00D4FF;
-            --text-main: #FFFFFF;
-            --text-muted: #8A95A5;
-            --bg-green: #1E4E3C;
-            --text-green: #00FFAA;
-            --radius: 16px;
-            --radius-sm: 8px;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background: var(--bg-dark); color: var(--text-main); padding-bottom: 80px; min-height: 100vh; display: flex; flex-direction: column; }
-        
-        /* Header */
-        .header { display: flex; justify-content: space-between; padding: 15px 20px; background: var(--bg-card); border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 10; }
-        .header-title { font-weight: 700; font-size: 18px; }
-        .header-version { color: var(--text-muted); font-size: 12px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2X Crypto - Double Your Crypto</title>
+  
+  <!-- Font Inter mềm mại -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,900&display=swap" rel="stylesheet">
 
-        /* Profile Card */
-        .profile-card { margin: 15px; padding: 15px; background: var(--bg-card); border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; }
-        .profile-top { display: flex; align-items: center; gap: 12px; }
-        .profile-avatar { width: 50px; height: 50px; border-radius: 50%; background: url('https://ui-avatars.com/api/?name=User&background=random') no-repeat center/cover; }
-        .profile-name { font-weight: 700; font-size: 18px; }
-        .profile-user { font-size: 14px; color: var(--accent); }
-        .profile-id { font-size: 13px; color: var(--text-muted); }
-        .profile-balance-label { color: var(--text-muted); font-size: 12px; font-weight: 600; }
-        .profile-balance { font-size: 28px; font-weight: 700; margin: 5px 0; color: #fff; }
-        
-        /* Action Buttons */
-        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-        .btn { border: none; padding: 12px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; transition: 0.3s; }
-        .btn-deposit { background: var(--bg-green); color: var(--text-green); }
-        .btn-history { background: #1E2B3C; color: var(--accent); }
-        .btn-primary { background: var(--accent); color: #000; width: 100%; }
+  <style>
+    /* --- Màu sắc --- */
+    :root {
+      --bg-dark: #0b0f19;
+      --card-dark: #141b29;
+      --border-dark: #2a3441;
+      --text-light: #e1e9f1;
+      --gold: #ffb51f;
+      --green: #17b890;
+      --blue: #1e90ff;
+      --white: #ffffff;
+    }
 
-        /* Menu Grid */
-        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 15px 15px 15px; }
-        .menu-item { background: var(--bg-card); padding: 20px 15px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: 0.2s; }
-        .menu-item:hover { background: var(--bg-card-hover); }
-        .menu-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 5px; }
-        .menu-title { font-weight: 600; font-size: 15px; }
-        .menu-desc { color: var(--text-muted); font-size: 12px; }
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { margin: 0; background: var(--bg-dark); color: var(--text-light); display: flex; flex-direction: column; min-height: 100vh; }
 
-        /* Bottom Nav */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-card); display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #2A3342; z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 10px; cursor: pointer; gap: 5px; transition: 0.3s; }
-        .nav-item.active { color: var(--accent); }
-        .nav-icon { font-size: 22px; }
+    /* --- Navigation --- */
+    .header { background: rgba(11, 15, 25, 0.9); border-bottom: 1px solid var(--border-dark); padding: 15px 0; position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+    
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; } 
+    .logo h1 { font-size: 24px; font-weight: 900; color: var(--gold); margin: 0; letter-spacing: -0.5px; }
+    .logo span { font-size: 11px; color: white; display: block; line-height: 1; margin-top: -2px; letter-spacing: 1px; text-transform: uppercase; }
+    
+    .nav-links { display: flex; gap: 25px; font-size: 14px; color: #a0b3cc; font-weight: 600; }
+    .nav-links a { text-decoration: none; color: inherit; cursor: pointer; transition: 0.2s; }
+    .nav-links a:hover { color: var(--white); }
 
-        /* History View / Purchase Details */
-        .history-list { padding: 15px; display: flex; flex-direction: column; gap: 12px; }
-        .history-item { background: var(--bg-card); padding: 12px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; }
-        .history-info { display: flex; flex-direction: column; gap: 4px; }
-        .history-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
-        .history-meta { color: var(--text-muted); font-size: 12px; }
-        .history-amount { font-weight: 600; font-size: 14px; color: #ff4d4d; } /* Red for spend */
-        .history-status { color: var(--text-green); font-size: 11px; }
+    /* --- Step Sections --- */
+    .step-section { padding: 40px 0; display: none; }
+    .step-section.active { display: block; }
+    
+    .section-title { text-align: center; margin-bottom: 30px; }
+    .section-title h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.5px; color: var(--white); }
+    .section-title p { color: #8c9db5; font-size: 14px; margin: 0; }
 
-        /* Utility */
-        .hidden { display: none !important; }
-        .back-btn { color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 5px; margin: 15px; cursor: pointer; }
-        .detail-block { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-        .text-center { text-align: center; color: var(--text-muted); margin-top: 20px; }
-        
-        /* Copy Zone */
-        .copy-box { background: #111; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 12px; margin-top: 10px; border: 1px solid #333; position: relative; }
-        .copy-btn { position: absolute; right: 5px; top: 5px; background: var(--accent); color: black; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 10px; }
-    </style>
+    /* --- Buttons --- */
+    .btn-primary {
+      background: var(--green); color: white; border: none; padding: 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; letter-spacing: 1px;
+    }
+    .btn-primary:hover { background: #139e7d; }
+    
+    .btn-back {
+      background: transparent; color: #a0b3cc; border: 1px solid var(--border-dark); 
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; 
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-back:hover { color: var(--white); border-color: var(--white); }
+
+    /* --- Bước 1: Chọn Coin --- */
+    /* Banner khung vàng bắt mắt */
+    .promo-banner {
+      background: var(--card-dark);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 181, 31, 0.15);
+    }
+    .promo-banner h3 {
+      color: var(--white); font-size: 20px; font-weight: 700; margin: 0 0 8px;
+    }
+    .promo-banner h3 span { color: var(--gold); }
+    .promo-banner p {
+      color: var(--gold); font-size: 14px; font-weight: 600; margin: 0; letter-spacing: 0.5px;
+    }
+
+    .coins-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    @media (min-width: 600px) { .coins-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .coin-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 20px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .coin-card:hover { border-color: var(--gold); transform: translateY(-3px); background: #1c2638; }
+    .coin-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; margin: 0 auto 10px; color: white; }
+    .coin-card h3 { font-size: 15px; margin: 0; letter-spacing: 0.5px; color: var(--white); }
+    .coin-card span { font-size: 12px; color: #8c9db5; display: block; margin-top: 4px; }
+
+    /* --- Bước 2: Nhập Ví --- */
+    .form-box {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .form-box h3 { font-size: 22px; margin: 0 0 5px; color: var(--white); }
+    .form-box .sub-title { color: var(--gold); font-size: 16px; font-weight: 600; margin: 20px 0 10px; min-height: 24px; }
+    .form-box .sub-desc { color: #8c9db5; font-size: 13px; margin-bottom: 20px; display: block; }
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: #a0b3cc; margin-bottom: 8px; transition: 0.3s; }
+    .form-group input {
+      width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border-dark);
+      background: #0f1622; color: white; font-size: 14px; outline: none;
+    }
+    .form-group input:focus { border-color: var(--blue); }
+    
+    .networks { background: #111a26; border-radius: 12px; padding: 15px; margin: 10px 0 20px; text-align: center; }
+    .networks span { display: inline-block; background: #1f2a3d; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin: 3px; color: #a0b3cc; }
+    
+    .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+
+    /* --- Bước 3: Account Details --- */
+    .dashboard-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .dash-header { text-align: center; padding: 20px; background: #111a26; border-radius: 16px; margin-bottom: 20px; }
+    .dash-header .icon { background: var(--green); width: 50px; height: 50px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px; }
+    .dash-header h2 { margin: 0; font-size: 20px; color: var(--white); }
+    .dash-header h2 span { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-dark); }
+    th { color: #8c9db5; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid var(--border-dark); }
+    .row-bonus { background: #1a2436; color: white; }
+    .row-deposit td, .row-payout td { background: #0f1622; }
+    .status-yellow { color: var(--gold); font-size: 12px; }
+    .status-red { color: #ff4757; font-size: 12px; }
+    
+    .btn-deposit {
+      background: var(--blue); color: white; border: none; padding: 12px 30px; border-radius: 8px;
+      font-size: 16px; font-weight: 700; cursor: pointer; display: block; margin: 10px auto; transition: 0.2s;
+    }
+    .btn-deposit:hover { background: #187bdb; transform: scale(1.02); }
+
+    /* --- Modal Deposit QR --- */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 999;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card-dark); border: 1px solid var(--border-dark); border-radius: 20px;
+      padding: 30px; max-width: 480px; width: 90%; text-align: center; position: relative;
+    }
+    .modal-box h3 { color: var(--gold); margin: 0 0 5px; }
+    .modal-box p { color: #8c9db5; font-size: 13px; margin: 0 0 20px; }
+    .modal-top-actions { display: flex; justify-content: flex-start; margin-bottom: 15px; }
+    .close-modal { position: absolute; top: 15px; right: 15px; color: #8c9db5; cursor: pointer; font-size: 20px; }
+    
+    .address-box { background: #0f1622; border: 1px solid var(--border-dark); border-radius: 12px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .address-box code { font-family: monospace; font-size: 13px; word-break: break-all; color: #a0b3cc; text-align: left; flex: 1; margin-right: 10px; }
+    .btn-copy { background: var(--gold); color: #0b0f19; border: none; padding: 6px 15px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    
+    .qr-placeholder { width: 180px; height: 180px; margin: 15px auto; display: flex; align-items: center; justify-content: center; }
+    .qr-placeholder img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+
+    .status-badge { background: var(--green); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; display: inline-block; margin: 10px 0; }
+    .affiliate-box { background: #111a26; border: 1px solid var(--border-dark); border-radius: 12px; padding: 15px; margin-top: 15px; }
+    .affiliate-box p { margin: 0 0 5px; color: #a0b3cc; font-size: 13px; }
+    .affiliate-box a { color: var(--gold); font-size: 13px; word-break: break-all; text-decoration: none; }
+
+    /* --- FAQ SECTION --- */
+    .faq-section { padding: 60px 0; border-top: 1px solid var(--border-dark); background: #070a11; }
+    .faq-title { text-align: center; margin-bottom: 40px; }
+    .faq-title .badge { background: #1a3055; color: var(--blue); font-weight: 700; font-size: 12px; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .faq-title h2 { font-size: 34px; margin: 0; color: var(--white); }
+    .faq-title p { color: #8c9db5; margin: 10px 0 0; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--card-dark); border: 1px solid var(--border-dark); border-radius: 12px; padding: 0; overflow: hidden; }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; cursor: pointer; user-select: none; transition: 0.2s; }
+    .faq-question:hover { background: #1c2638; }
+    .faq-left { display: flex; align-items: center; gap: 15px; }
+    .faq-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--blue); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; flex-shrink: 0; }
+    .faq-question h4 { font-size: 16px; font-weight: 600; margin: 0; color: var(--white); }
+    .faq-arrow { color: #8c9db5; transition: transform 0.3s ease; font-size: 14px; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 22px; color: #a0b3cc; font-size: 15px; line-height: 1.6; }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 22px 22px 22px; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    
+    .contact-anchor { scroll-margin-top: 100px; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; } 
+      .logo h1 { font-size: 20px; }
+      .faq-left { gap: 10px; }
+      .faq-icon { width: 32px; height: 32px; font-size: 14px; }
+      .faq-question h4 { font-size: 14px; }
+      .header-actions { flex-direction: column; gap: 10px; align-items: stretch; }
+      .btn-back { justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- MAIN VIEW -->
-    <div id="main-view">
-        <div class="header">
-            <div class="header-title">Shop AAA</div>
-            <div class="header-version">v0.1.0 · 2026-08-14</div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-flex">
+      <a class="logo" onclick="resetToHome()">
+        <div>
+            <h1>2X Crypto</h1>
+            <span>EARN YOUR CRYPTOCURRENCY</span>
         </div>
+      </a>
+      <div class="nav-links">
+        <a onclick="resetToHome()">HOME</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contactAnchor">CONTACT</a>
+      </div>
+    </div>
+  </header>
 
-        <div class="profile-card">
-            <div class="profile-top">
-                <div class="profile-avatar"></div>
-                <div>
-                    <div class="profile-name">toicony111</div>
-                    <div class="profile-user">@duytoiktol</div>
-                    <div class="profile-id">ID: 408 <span style="color:var(--text-muted)">📋</span></div>
-                </div>
-            </div>
-            <div class="profile-balance-label">BALANCE</div>
-            <div class="profile-balance">$0.15</div>
-            <div class="action-row">
-                <button class="btn btn-deposit" onclick="showDeposit()">💳 Deposit</button>
-                <button class="btn btn-history" onclick="showHistory()">⏳ History</button>
-            </div>
+  <!-- BƯỚC 1: CHỌN COIN -->
+  <section id="step1" class="step-section active">
+    <div class="container">
+      
+      <!-- Banner bắt mắt mới -->
+      <div class="promo-banner">
+        <h3>⚡ Double Your Cryptocurrency <span>in 1 Hour</span></h3>
+        <p>Deposit and get free $200 bonus</p>
+      </div>
+
+      <div class="section-title">
+        <h2>Choose Your Coin</h2>
+      </div>
+      <div class="coins-grid" id="coinGrid">
+        <!-- BTC -->
+        <div class="coin-card" onclick="selectCoin('Bitcoin', 'BTC', '₿', '#f7931a')">
+          <div class="coin-icon" style="background:#f7931a">₿</div>
+          <h3>BITCOIN (BTC)</h3>
         </div>
+        <!-- ETH -->
+        <div class="coin-card" onclick="selectCoin('Ethereum', 'ETH', 'Ξ', '#627eea')">
+          <div class="coin-icon" style="background:#627eea">Ξ</div>
+          <h3>ETHEREUM (ETH)</h3>
+        </div>
+        <!-- TRX -->
+        <div class="coin-card" onclick="selectCoin('Tron', 'TRX', '▸', '#ef0027')">
+          <div class="coin-icon" style="background:#ef0027">▸</div>
+          <h3>TRON (TRX)</h3>
+        </div>
+        <!-- USDT -->
+        <div class="coin-card" onclick="selectCoin('Tether', 'USDT', '₮', '#26a17b')">
+          <div class="coin-icon" style="background:#26a17b">₮</div>
+          <h3>TETHER (USDT)</h3>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="menu-grid">
-            <div class="menu-item" onclick="showBuyAccounts()">
-                <div class="menu-icon" style="background:#2A1B3D; color:#fff;">🔴🟣🔵</div>
-                <div class="menu-title">Buy accounts</div>
-                <div class="menu-desc">Gmail · Facebook · Instagram</div>
-            </div>
-            <div class="menu-item">
-                <div class="menu-icon" style="background:#1E2B3C; color:var(--accent);">💬</div>
-                <div class="menu-title">OTP rental</div>
-                <div class="menu-desc">Codes in seconds</div>
-            </div>
-            <div class="menu-item">
-                <div class="menu-icon" style="background:#1A3C2B; color:var(--text-green);">📉</div>
-                <div class="menu-title">Rent Gmail Live</div>
-                <div class="menu-desc">Live inbox access</div>
-            </div>
-            <div class="menu-item">
-                <div class="menu-icon" style="background:#1E2B3C; color:#5B9BD5;">✉️</div>
-                <div class="menu-title">My Gmail</div>
-                <div class="menu-desc">Inbox · 2FA · live</div>
-            </div>
+  <!-- BƯỚC 2: NHẬP VÍ -->
+  <section id="step2" class="step-section">
+    <div class="container">
+      <div class="form-box">
+        <div class="header-actions">
+            <button class="btn-back" onclick="goBackToStep1()">← Back</button>
+        </div>
+        <h3 id="selectedCoinDisplay">DOUBLE YOUR USDT IN 1 HOUR</h3>
+        
+        <div class="form-group">
+          <label id="walletLabel">Enter Your Tether (USDT) Wallet Address <span style="color:red">*</span></label>
+          <input type="text" id="walletInput" placeholder="e.g. 0x71C765...d897" />
         </div>
         
-        <div class="bottom-nav">
-            <div class="nav-item active"><div class="nav-icon">🏠</div>Home</div>
-            <div class="nav-item"><div class="nav-icon">🛍️</div>Shop</div>
-            <div class="nav-item"><div class="nav-icon">⏳</div>History</div>
-            <div class="nav-item"><div class="nav-icon">🔑</div>Account</div>
-        </div>
-    </div>
-
-    <!-- BUY ACCOUNTS VIEW -->
-    <div id="buy-view" class="hidden">
-        <div class="back-btn" onclick="goHome()">‹ Back</div>
-        <div style="padding:0 15px;">
-            <h3 style="font-size:13px; color:var(--text-muted); font-weight:600;">GMAIL ACCOUNTS · 4</h3>
-            <div class="menu-item" style="padding:15px;">
-                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-                    <div><div class="menu-title" style="font-size:14px;">Gmail 10 Mins - For GOOGLE</div>
-                    <div class="menu-desc" style="font-size:10px;">Format: email|pass|recovery|cookies</div></div>
-                    <div style="text-align:right;">
-                        <div style="color:var(--accent); font-weight:bold; font-size:14px;">$0.05</div>
-                        <div class="menu-desc" style="font-size:10px; color:var(--text-green);">2889 left</div>
-                    </div>
-                </div>
-            </div>
-            <div class="menu-item" style="padding:15px;">
-                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-                    <div><div class="menu-title" style="font-size:14px;">Gmail 10 Mins - For TIKTOK</div>
-                    <div class="menu-desc" style="font-size:10px;">Format: email|pass|recovery|cookies</div></div>
-                    <div style="text-align:right;">
-                        <div style="color:var(--accent); font-weight:bold; font-size:14px;">$0.05</div>
-                        <div class="menu-desc" style="font-size:10px; color:var(--text-green);">2933 left</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Thêm các item khác ở đây -->
+        <!-- Cập nhật Network động -->
+        <div class="networks">
+          <span id="networkDisplay">Supported Networks: Ethereum, Arbitrum, BNB Chain, Polygon, Optimism</span>
         </div>
         
-        <div class="bottom-nav">
-             <div class="nav-item"><div class="nav-icon">🏠</div>Home</div>
-            <div class="nav-item active"><div class="nav-icon">🛍️</div>Shop</div>
-            <div class="nav-item"><div class="nav-icon">⏳</div>History</div>
-            <div class="nav-item"><div class="nav-icon">🔑</div>Account</div>
-        </div>
-    </div>
+        <div class="sub-title" id="depositInfo">MINIMUM DEPOSIT : 3 USDT</div>
+        <span class="sub-desc">($3 USD)</span>
 
-    <!-- PURCHASE DETAIL VIEW -->
-    <div id="detail-view" class="hidden">
-        <div class="back-btn" onclick="goHome()">‹ Back</div>
-        <div class="detail-block">
-            <div style="background:var(--bg-card); padding:15px; border-radius:var(--radius);">
-                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                    <span class="profile-balance-label">Price</span>
-                    <span style="color:var(--accent); font-weight:bold;">$0.05</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
-                    <span class="profile-balance-label">Stock</span>
-                    <span style="color:var(--text-green); font-size:13px;">2887 left</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; background:#000; padding:10px; border-radius:5px;">
-                    <span class="profile-balance-label">Quantity</span>
-                    <div><button style="background:#2A3342; border:none; color:#fff; padding:5px 10px; border-radius:4px;">-</button> <span style="padding:0 15px;">1</span> <button style="background:#2A3342; border:none; color:#fff; padding:5px 10px; border-radius:4px;">+</button></div>
-                </div>
-                <div style="margin-top:15px;">
-                     <button class="btn btn-primary" onclick="processPurchase()">Confirm purchase · $0.05</button>
-                </div>
-            </div>
-            <div style="margin-top:15px; display:flex; justify-content:center;">
-                <button style="background:#1E2B3C; color:var(--accent); border:none; padding:8px 15px; border-radius:20px; font-size:12px;">🔔 Watching</button>
-            </div>
-        </div>
+        <button class="btn-primary" onclick="goToStep3()">EARN NOW! →</button>
+      </div>
     </div>
+  </section>
 
-    <!-- OTP VIEW -->
-    <div id="otp-view" class="hidden">
-        <div class="back-btn" onclick="goHome()">‹ OTP rental</div>
-        <div style="padding:15px;">
-            <input type="text" placeholder="Search service..." style="width:100%; padding:12px; border-radius:50px; border:1px solid #2A3342; background:var(--bg-card); color:#fff; margin-bottom:20px;">
-            <h3 style="font-size:13px; color:var(--text-muted); font-weight:600; margin-bottom:15px;">PICK A SERVICE TO GET AN OTP</h3>
-            <div class="menu-item" style="padding:15px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <div><div class="menu-title" style="font-size:14px;">adb</div>
-                    <div style="font-size:12px; color:var(--accent);">$0.05 <span style="color:var(--text-green); margin-left:10px;">🛡 2729</span> <span style="color:var(--text-muted); margin-left:10px;">⏱ 600s</span></div></div>
-                </div>
-            </div>
-             <div class="menu-item" style="padding:15px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <div><div class="menu-title" style="font-size:14px;">amazon</div>
-                    <div style="font-size:12px; color:var(--accent);">$0.04 <span style="color:var(--text-green); margin-left:10px;">🛡 1934</span> <span style="color:var(--text-muted); margin-left:10px;">⏱ 600s</span></div></div>
-                </div>
-            </div>
+  <!-- BƯỚC 3: ACCOUNT DETAILS -->
+  <section id="step3" class="step-section">
+    <div class="container">
+      <div class="dashboard-card">
+        <div class="header-actions" style="padding: 0 5px;">
+            <button class="btn-back" onclick="goBackToStep2()">← Back</button>
         </div>
+
+        <div class="dash-header">
+          <div class="icon" id="dashCoinIcon">₮</div>
+          <h2>YOU JUST RECEIVED <br> <span>FREE $200 USD BONUS</span></h2>
+          <p style="color:#a0b3cc; font-size:14px; margin-top:15px;">
+            Deposit to double your earnings in 1 hour and be eligible to receive FREE $20 USD daily for 10 days.
+          </p>
+        </div>
+
+        <h3 style="text-align:center; margin:20px 0; letter-spacing:1px;">ACCOUNT DETAILS</h3>
+        <table>
+          <tr>
+            <th>AMOUNT</th>
+            <th>TYPE</th>
+            <th>REMARKS</th>
+          </tr>
+          <tr class="row-bonus">
+            <td>$200</td>
+            <td>Sign Up Bonus</td>
+            <td><span class="status-yellow">Deposit to activate</span></td>
+          </tr>
+          <tr class="row-deposit">
+            <td>0</td>
+            <td>Deposit</td>
+            <td><span class="status-red">Waiting for Deposit</span></td>
+          </tr>
+          <tr class="row-payout">
+            <td>0</td>
+            <td>Payout</td>
+            <td><span class="status-red">No Deposit Found</span></td>
+          </tr>
+        </table>
+
+        <button class="btn-deposit" onclick="openDepositModal()">DEPOSIT</button>
+      </div>
     </div>
+  </section>
 
-    <!-- HISTORY VIEW (Example) -->
-    <div id="history-view" class="hidden">
-        <div class="header">
-            <div class="header-title">History</div>
-            <div class="header-version">v0.1.0</div>
+  <!-- BƯỚC 4: MODAL QR DEPOSIT -->
+  <div class="modal-overlay" id="depositModal">
+    <div class="modal-box">
+      <span class="close-modal" onclick="closeDepositModal()">✕</span>
+      <div class="modal-top-actions">
+          <button class="btn-back" onclick="closeDepositModal()">← Back</button>
+      </div>
+      
+      <h3>DEPOSIT <span id="modalCoinName">USDT</span></h3>
+      <p>Send your investment to the official wallet address below.</p>
+
+      <div style="background:#111a26; border-radius:12px; padding:15px; margin-bottom:15px;">
+        <div style="font-size:12px; color:#8c9db5;">MINIMUM DEPOSIT</div>
+        <div style="font-size:18px; font-weight:700; color:#17b890;" id="modalMinimum">3 USDT ($3 USD)</div>
+      </div>
+
+      <div style="background:#111a26; border-radius:12px; padding:15px; margin-bottom:10px;">
+        <div style="font-size:12px; color:#8c9db5; margin-bottom:8px;"><span id="modalCoinLabel">USDT</span> Wallet Address</div>
+        <div class="address-box">
+          <code id="walletAddressDisplay">0x50dc86a9caef35cbb9e60ac79b88b98c22c5183e</code>
+          <button class="btn-copy" onclick="copyAddress()">Copy</button>
         </div>
-        <div style="padding:10px; display:flex; gap:10px; justify-content:center;">
-            <button style="background:#2A3342; padding:8px 20px; border-radius:20px; border:none; color:#fff;">Wallet</button>
-            <button style="background:transparent; color:var(--text-muted); padding:8px 20px; border:none;">Orders</button>
-            <button style="background:transparent; color:var(--text-muted); padding:8px 20px; border:none;">OTP</button>
+        <div style="font-size:11px; color:#6d7b91; text-align:left; margin-top:5px;">
+          Supported Network: Ethereum, Arbitrum, BNB Chain, Polygon, Optimism
+        </div>
+      </div>
+
+      <div class="qr-placeholder">
+        <img id="qrImage" src="usdt.png" alt="QR Code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div style="display:none; font-size: 50px; color: #17b890;">₮</div>
+      </div>
+      <div class="status-badge">Status: 0/1 Confirmation</div>
+      
+      <p style="font-size: 12px; color: #8c9db5; max-width: 80%; margin: 15px auto 0;">
+        Send only <span id="modalCoinNameOnly">USDT</span> to this deposit address.<br>
+        Coins will be deposited immediately after 1 confirmation.<br>
+        You will get paid double that amount in 1 hour, plus a free $20 daily for 10 days.
+      </p>
+
+      <div class="affiliate-box">
+        <p><strong>Affiliate Program Reward</strong></p>
+        <p>Get $5 for every person who joins using your link:</p>
+        <a href="#">https://2xcrypto.pro/?ref=7674</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="faq-title">
+        <div class="badge">HELP CENTER</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about deposits, bonuses, withdrawals, and support.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            <div class="faq-left">
+              <div class="faq-icon">🚀</div>
+              <h4>How does it work?</h4>
+            </div>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Deposit on our platform, you will receive double earnings of your deposit in an hour, automatically sent to your wallet.
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            <div class="faq-left">
+              <div class="faq-icon">🎁</div>
+              <h4>How does the Free $200 work?</h4>
+            </div>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            All new users will receive a Free $200 Bonus. It will be activated once you deposit to our platform. You will receive $20 daily for 10 days, totaling $200.
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            <div class="faq-left">
+              <div class="faq-icon">👥</div>
+              <h4>Do I need to invite to withdraw?</h4>
+            </div>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            No, affiliate earnings are separated. The withdrawal for your deposit is automatically sent to your wallet after 1 hour. You don't need to invite to withdraw. However, you can earn an additional $5 for every user that you invite.
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            <div class="faq-left">
+              <div class="faq-icon">💼</div>
+              <h4>Can I use any wallet?</h4>
+            </div>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, you can use any wallet to join our platform.
+          </div>
         </div>
         
-        <div style="padding:0 15px;">
-            <div style="color:var(--text-muted); font-size:12px; margin:15px 0;">18 Aug 2026</div>
-            <div class="history-item">
-                <div class="history-info">
-                    <div class="history-title">BuyProduct Gmail 10 Mins - For GOOGLE</div>
-                    <div class="history-meta">16:03 · Balance $0.15</div>
-                </div>
-                <div style="text-align:right;">
-                     <div class="history-amount">-$0.05</div>
-                     <div class="history-status">Done</div>
-                </div>
+        <!-- Câu liên hệ có ID neo (anchor) để nhảy đến -->
+        <div class="faq-item contact-anchor" id="contactAnchor" onclick="toggleFAQ(this)">
+          <div class="faq-question">
+            <div class="faq-left">
+              <div class="faq-icon">📧</div>
+              <h4>How can I contact you for more inquiries?</h4>
             </div>
-            <!-- Add more history items here -->
-            <div class="history-item">
-                <div class="history-info">
-                    <div class="history-title">BuyProduct FB Clone New US Android</div>
-                    <div class="history-meta">15:44 · Balance $0.20</div>
-                </div>
-                <div style="text-align:right;">
-                     <div class="history-amount">-$0.05</div>
-                     <div class="history-status">Done</div>
-                </div>
-            </div>
-            <div class="history-item">
-                <div class="history-info">
-                    <div class="history-title">BuyProduct Gmail 10 Mins - For VERIFY</div>
-                    <div class="history-meta">15:33 · Balance $0.25</div>
-                </div>
-                <div style="text-align:right;">
-                     <div class="history-amount">-$0.05</div>
-                     <div class="history-status">Done</div>
-                </div>
-            </div>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            You can email us at support@2xcrypto.pro if you have more questions. Our team is available 24/7 to answer your inquiries.
+          </div>
         </div>
-        
-        <div class="bottom-nav">
-            <div class="nav-item"><div class="nav-icon">🏠</div>Home</div>
-            <div class="nav-item"><div class="nav-icon">🛍️</div>Shop</div>
-            <div class="nav-item active"><div class="nav-icon">⏳</div>History</div>
-            <div class="nav-item"><div class="nav-icon">🔑</div>Account</div>
-        </div>
+      </div>
     </div>
-    
-    <!-- PURCHASE SUCCESS VIEW (Format theo yêu cầu của bạn) -->
-    <div id="success-view" class="hidden">
-        <div class="header">
-            <div class="header-title">Order Completed</div>
-        </div>
-        <div style="padding:20px;">
-            <div style="background:var(--bg-card); padding:15px; border-radius:var(--radius);">
-                <div style="color:var(--text-green); font-weight:bold; margin-bottom:10px;">✅ Purchase Successful</div>
-                <div class="copy-box">
-                    <button class="copy-btn" onclick="copyText('account-output')">Copy</button>
-                    <div id="account-output" style="white-space: pre-wrap; word-break: break-all;">
-Email: adriannalendrakaeo@gmail.com
-Password: sgsg1122
-Recovery: (None)
-Cookies:
-[{"domain":"accounts.google.com","name":"OTZ","value":"8745426_72_76..."}]
-                    </div>
-                </div>
-                <button class="btn btn-primary" style="margin-top:20px;" onclick="goHome()">Back to Home</button>
-            </div>
-        </div>
-    </div>
+  </section>
 
-    <!-- DEPOSIT VIEW -->
-    <div id="deposit-view" class="hidden">
-        <div class="back-btn" onclick="goHome()">‹ Back</div>
-        <div style="padding:15px;">
-            <h3 style="font-size:13px; color:var(--text-muted); font-weight:600; margin-bottom:15px;">CHOOSE A PAYMENT METHOD</h3>
-            <div class="menu-item" style="padding:15px; display:flex; justify-content:space-between; align-items:center;">
-                <div><div class="menu-title" style="font-size:14px;">🏦 Bank transfer</div>
-                <div class="menu-desc" style="font-size:11px;">QR · scan to pay</div></div>
-                <div style="color:var(--text-muted);">›</div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // --- Navigation Functions ---
-        function showView(id) {
-            document.querySelectorAll('#main-view, #buy-view, #detail-view, #otp-view, #history-view, #success-view, #deposit-view').forEach(el => {
-                el.classList.add('hidden');
-            });
-            document.getElementById(id).classList.remove('hidden');
+  <script>
+    // --- Dữ liệu cấu hình Coin ---
+    const coinConfig = {
+        'BTC': { 
+            symbol: '₿', label: 'Bitcoin', wallet: '142fN3YA7cgygDEn3MviGLK1K7RjexDHjB', 
+            img: 'btc.png', minDeposit: '0.000044 BTC', minUsd: '($3 USD)',
+            network: 'Bitcoin Network'
+        },
+        'ETH': { 
+            symbol: 'Ξ', label: 'Ethereum', wallet: '0x50dc86a9caef35cbb9e60ac79b88b98c22c5183e', 
+            img: 'eth.png', minDeposit: '0.001444 ETH', minUsd: '($3 USD)',
+            network: 'Ethereum Network (ERC20)'
+        },
+        'TRX': { 
+            symbol: '▸', label: 'Tron', wallet: 'TCWs9paGLeUnfEamY2VJvCRcwTAwryxXXk', 
+            img: 'trx.png', minDeposit: '10 TRX', minUsd: '($3 USD)',
+            network: 'Tron Network (TRC20)'
+        },
+        'USDT': { 
+            symbol: '₮', label: 'Tether', wallet: '0x50dc86a9caef35cbb9e60ac79b88b98c22c5183e', 
+            img: 'usdt.png', minDeposit: '3 USDT', minUsd: '($3 USD)',
+            network: 'Ethereum, Arbitrum, BNB Chain, Polygon, Optimism'
         }
+    };
 
-        function goHome() { showView('main-view'); }
-        function showBuyAccounts() { showView('buy-view'); }
-        function showDetail() { showView('detail-view'); }
-        function showHistory() { showView('history-view'); }
-        function showDeposit() { showView('deposit-view'); }
+    let currentCoin = 'USDT';
 
-        // --- Logic Mua hàng giả lập ---
-        function processPurchase() {
-            alert("Đang xử lý đơn hàng...");
-            // Tại đây bạn sẽ gọi API Backend của mình
-            setTimeout(() => {
-                showView('success-view');
-            }, 1500);
-        }
+    // --- LOGIC CHUYỂN TRANG ---
+    function resetToHome() {
+        document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('step1').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        // --- Hàm Copy ---
-        function copyText(elementId) {
-            var copyText = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(copyText).then(() => {
-                alert("Copied to clipboard!");
-            });
-        }
-    </script>
+    // Bước 1 -> Bước 2
+    function selectCoin(name, ticker, symbol, color) {
+      currentCoin = ticker;
+      const coinData = coinConfig[ticker];
+      
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+      
+      // Cập nhật giao diện Bước 2
+      document.getElementById('selectedCoinDisplay').innerText = `DOUBLE YOUR ${ticker} IN 1 HOUR`;
+      document.getElementById('walletLabel').innerHTML = `Enter Your ${name} (${ticker}) Wallet Address <span style="color:red">*</span>`;
+      
+      document.getElementById('depositInfo').innerText = `MINIMUM DEPOSIT : ${coinData.minDeposit}`;
+      document.querySelector('.sub-desc').innerText = coinData.minUsd;
+
+      // Cập nhật Network động
+      document.getElementById('networkDisplay').innerText = `Supported Networks: ${coinData.network}`;
+
+      let placeholder = "e.g. 0x71C765...d897";
+      if(ticker === 'BTC') placeholder = "e.g. 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa";
+      else if(ticker === 'TRX') placeholder = "e.g. TCWs9paGLeUnfEamY2VJvCRcwTAwryxXXk";
+      document.getElementById('walletInput').placeholder = placeholder;
+    }
+
+    function goBackToStep1() {
+        document.getElementById('step2').classList.remove('active');
+        document.getElementById('step1').classList.add('active');
+    }
+
+    function goToStep3() {
+      const wallet = document.getElementById('walletInput').value.trim();
+      if(wallet === "") {
+        alert("Please enter a valid wallet address.");
+        return;
+      }
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step3').classList.add('active');
+      document.getElementById('dashCoinIcon').innerText = coinConfig[currentCoin].symbol;
+    }
+
+    function goBackToStep2() {
+        document.getElementById('step3').classList.remove('active');
+        document.getElementById('step2').classList.add('active');
+    }
+
+    function openDepositModal() {
+      const coinData = coinConfig[currentCoin];
+      
+      document.getElementById('modalCoinName').innerText = currentCoin;
+      document.getElementById('modalCoinNameOnly').innerText = currentCoin;
+      document.getElementById('modalMinimum').innerText = `${coinData.minDeposit} (${coinData.minUsd.replace(/[()]/g, '')})`;
+      document.getElementById('modalCoinLabel').innerText = currentCoin;
+      document.getElementById('walletAddressDisplay').innerText = coinData.wallet;
+      
+      const imgEl = document.getElementById('qrImage');
+      imgEl.src = coinData.img;
+      imgEl.style.display = 'block';
+      imgEl.nextElementSibling.style.display = 'none';
+
+      document.getElementById('depositModal').classList.add('open');
+    }
+
+    function closeDepositModal() {
+      document.getElementById('depositModal').classList.remove('open');
+    }
+
+    function copyAddress() {
+      const addr = document.getElementById('walletAddressDisplay').innerText;
+      navigator.clipboard.writeText(addr).then(() => {
+        alert("Address copied to clipboard!");
+      });
+    }
+
+    document.getElementById('depositModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeDepositModal();
+      }
+    });
+
+    // --- LOGIC FAQ ACCORDION ---
+    function toggleFAQ(element) {
+        element.classList.toggle('open');
+    }
+  </script>
+
 </body>
 </html>
